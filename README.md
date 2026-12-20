@@ -23,3 +23,12 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Comparing the plume edge
+
+Drag the divider to reveal the same point on either date. Keyboard users can
+focus the divider and use the arrow keys, Home or End. Show both images opens
+the original paired views with their NASA links and gauge notes. Select a
+timing row to apply that offset to both dates and the daily flow table.
+The viewer clips the original aligned images, preserving their pixels and
+geographic extent. It does not estimate sediment concentrations.

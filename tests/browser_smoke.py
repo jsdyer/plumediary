@@ -32,6 +32,17 @@ def main():
                 page.locator('#loading').wait_for(state='hidden')
                 assert page.locator('img.scene').count() == 2
                 page.wait_for_function("Array.from(document.images).every(i => i.complete && i.naturalWidth === 680)")
+                page.locator('#reveal').press('Home')
+                assert '0% of 2021-06-21' in page.locator('#reveal').get_attribute('aria-valuetext')
+                page.locator('#reveal').press('End')
+                assert '100% of 2021-06-21' in page.locator('#reveal').get_attribute('aria-valuetext')
+                page.locator('#mode').click()
+                assert page.locator('img.scene:visible').count() == 2
+                page.locator('#mode').click()
+                page.locator('#reveal').fill('50')
+                page.locator('#sensitivity button').last.click()
+                assert page.locator('#lag').input_value()=='7'
+                page.locator('#sensitivity button').first.click()
                 assert '680 m³/s more' in page.locator('#result').inner_text()
                 assert page.locator('#sensitivity tbody tr').count() == 5
                 assert "higher flow" in page.locator('#lag-conclusion').inner_text()

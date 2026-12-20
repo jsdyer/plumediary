@@ -17,9 +17,17 @@
       ><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a>
     </header>
     <main id="main">
+      <div class="spread">
+      <div class="instruments">
+      <div class="orbital"><svg aria-hidden="true" viewBox="0 0 84 44" width="75" fill="none" stroke="currentColor" stroke-width="1.6">
+        <g transform="rotate(-20 42 22)">
+          <rect x="4" y="15" width="23" height="14" rx="1"/><rect x="57" y="15" width="23" height="14" rx="1"/>
+          <path d="M4 22h76m-68-7v14m7-14v14m46-14v14m7-14v14"/>
+          <path d="M34 11h16v21H34z" fill="#c6eb86"/><path d="M38 11V6h8v5m-8 22q4 8 8 0"/>
+        </g>
+      </svg>Terra / MODIS</div>
       <h1>{{TITLE}}</h1>
-      <p class="lead">{{DESCRIPTION}}</p>
-      <p>The plume is the patch of river water spreading into the Strait of Georgia. Look for its edge where coastal water changes colour. Compare two photos, then see whether the upstream flow comparison holds if the water took longer to reach the coast.</p>
+      <p class="lead">Follow the Fraser River plume into the Strait of Georgia. Compare two days of NASA imagery with flow recorded upstream at Hope.</p>
       <p class="meta" id="meta"></p>
       <p id="loading" role="status">Loading the published records…</p>
       <noscript
@@ -31,18 +39,35 @@
         ><label>Right image<select id="right"></select></label
         ><label>Use upstream flow from<select id="lag"></select></label>
       </div>
-      <section>
+      <div class="switches">
+        <button id="swap" type="button">Swap the dates</button>
+        <button id="mode" type="button" aria-expanded="true" aria-controls="compare">Split view</button>
+      </div>
+      <p class="finding" id="result" aria-live="polite"></p>
+      <a class="jump" href="#travel">Test the travel time ↓</a>
+      </div>
+      <div id="compare">
         <h2>Fraser delta from Terra</h2>
+        <div id="swipe" hidden>
+          <div class="edges"><span id="a-date"></span><span>North ↑</span><span id="b-date"></span></div>
+          <div id="window">
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" id="reveal" aria-label="Amount of left image shown" aria-describedby="direction">
+          </div>
+          <div id="direction">Drag across the image or use the arrow keys to move the divider.</div>
+        </div>
+      </div>
+      </div>
+      <section>
+        <h2 id="scene-title">Image notes and sources</h2>
         <div class="grid" id="scenes"></div>
-        <p class="finding" id="result" aria-live="polite"></p>
         <p>
           Both views are north-up and use the same geographic bounds. The Fraser
           enters from the right. Flip between dates to examine the colour
           offshore, the position of cloud and the coast.
         </p>
-        <button id="swap" type="button">Swap the dates</button>
       </section>
-      <section>
+      <section id="travel">
         <h2>Does the flow comparison depend on travel time?</h2>
         <p id="lag-conclusion"></p>
         <div class="table" id="sensitivity"></div>
